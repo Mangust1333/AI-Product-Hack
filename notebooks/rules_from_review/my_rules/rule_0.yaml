@@ -1,0 +1,12 @@
+rules:
+  - id: css-no-important
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-regex: /!\s*important/
+    message: "Использование '!important' не рекомендуется. Используйте более специфичные селекторы."
+    severity: WARNING

@@ -1,0 +1,12 @@
+rules:
+  - id: check-css-variables-for-colors
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /var\(\s*--[^)]+\s*\)/
+    message: "Используются CSS-переменные для цветов. Проверьте, что они корректно переопределяются в темах."
+    severity: INFO

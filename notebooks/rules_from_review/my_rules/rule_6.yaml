@@ -1,0 +1,13 @@
+rules:
+  - id: css-font-size-must-use-clamp
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-regex: /font-size:\s*\d+px/
+      - pattern-not-regex: /font-size:\s*clamp\s*\(/
+    message: "Используйте clamp() для адаптивности шрифтов вместо фиксированных px."
+    severity: WARNING

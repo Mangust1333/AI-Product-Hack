@@ -1,0 +1,13 @@
+rules:
+  - id: css-no-margin-with-vh-or-vw
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+    patterns:
+      - pattern-regex: margin\s*:\s*\d+vh
+      - pattern-regex: margin\s*:\s*\d+vw
+    message: "Использование margin с единицами vh или vw запрещено. Используйте относительные единицы или flexbox."
+    severity: ERROR

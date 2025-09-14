@@ -1,0 +1,12 @@
+rules:
+  - id: css-no-transition-all
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+    patterns:
+      - pattern-regex: transition\s*:\s*all
+    message: "Использование 'transition: all' запрещено. Укажите конкретные свойства для перехода."
+    severity: ERROR

@@ -1,0 +1,20 @@
+rules:
+  - id: css-no-important-in-hover-states
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-inside: |
+          .header__theme-menu-button:hover,
+          .header__theme-menu-button:focus,
+          .header__theme-menu-button:active
+      - pattern-regex: /border:\s*1px\s*var\(--accent-color\)\s*solid\s*!important/
+    message: "Использование !important в селекторах hover, focus и active нарушает каскад CSS. Удалите !important и используйте более специфичные селекторы или родительские стили."
+    severity: WARNING
+    metadata:
+      source: "Expert review comment (line 74)"
+      rationale: "Использование !important затрудняет поддержку, масштабирование и отладку CSS."
+      reference: "CSS Cascade Specification, CSS Best Practices"

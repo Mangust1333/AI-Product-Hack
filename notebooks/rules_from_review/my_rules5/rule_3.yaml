@@ -1,0 +1,20 @@
+rules:
+  - id: css-background-image-must-be-fixed-on-body
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-inside: |
+          body,
+          html
+      - pattern-not-regex: /background-image\s*:\s*url\([^)]*\)/
+      - pattern-not-regex: /background-attachment\s*:\s*fixed/
+    message: "Фоновое изображение должно быть задано для body или html и должно быть фиксированным (background-attachment: fixed). Убедитесь, что фон покрывает всю страницу и не зависит от прокрутки."
+    severity: WARNING
+    metadata:
+      source: "Expert review comment (line 39)"
+      rationale: "Фиксированный фон обеспечивает стабильное отображение даже при прокрутке. Отсутствие его приводит к нестабильному визуальному восприятию."
+      reference: "Responsive Design, Layout Principles"

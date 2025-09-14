@@ -1,0 +1,9 @@
+rules:
+  - id: check-inline-styles
+    languages:
+      - html
+    patterns:
+      - pattern: |
+          style="..."
+    message: "Обнаружены инлайновые стили. Используйте классы вместо inline-стилей."
+    severity: WARNING

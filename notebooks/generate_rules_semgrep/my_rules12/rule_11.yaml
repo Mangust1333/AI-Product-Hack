@@ -1,0 +1,12 @@
+rules:
+  - id: check-object-fit-usage
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /object-fit:\s*(cover|contain)/
+    message: "Используйте object-fit и object-position для корректного отображения изображений."
+    severity: INFO

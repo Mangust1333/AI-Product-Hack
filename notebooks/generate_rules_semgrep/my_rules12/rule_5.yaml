@@ -1,0 +1,15 @@
+rules:
+  - id: check-logical-properties
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-either:
+      - pattern-regex: /margin-block-start/
+      - pattern-regex: /border-inline-end/
+      - pattern-regex: /padding-inline-start/
+    message: "Используются логические свойства. Это улучшает поддержку RTL и адаптивность."
+    severity: INFO

@@ -1,0 +1,13 @@
+rules:
+  - id: css-flex-or-grid-without-height
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+    patterns:
+      - pattern-regex: display\s*:\s*(flex|grid)
+      - pattern-not-regex: height\s*:\s*\d+(?:px|em|rem|%)
+    message: "Если используется display: flex или grid, высота должна быть определена через содержимое."
+    severity: WARNING

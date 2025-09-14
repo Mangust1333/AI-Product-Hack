@@ -1,0 +1,98 @@
+.code-wrapper {
+  position:relative;
+  border-radius:var(--radius-l);
+  background:var(--bg-panel);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  max-height: calc(100vh - 190px);
+  display:flex;
+  flex-direction:column;
+}
+
+.code-grid {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.4;
+  /* overflow: auto; ← УДАЛИ эту строку */
+  background: var(--bg-code);
+  padding-bottom: 32px;
+  scrollbar-width: thin; /* можно оставить, если вдруг понадобится позже */
+}
+
+.code-grid::-webkit-scrollbar {
+  width:12px;
+}
+.code-grid::-webkit-scrollbar-thumb {
+  background:var(--border);
+  border-radius:20px;
+  border:3px solid var(--bg-code);
+}
+.code-grid::-webkit-scrollbar-thumb:hover {
+  background:var(--border-strong);
+}
+
+.code-line {
+  display:flex;
+  position:relative;
+  white-space:pre;
+  transition:background .15s;
+  border-bottom:1px solid rgba(0,0,0,0.02);
+}
+
+.code-line.has-corr { background:var(--line-hl); }
+
+html[data-theme="dark"] .code-line { border-bottom:1px solid rgba(255,255,255,0.05); }
+
+.gutter {
+  width:78px;
+  flex-shrink:0;
+  background:var(--bg-panel-alt);
+  border-right:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+  padding:0 10px;
+  font-size:11px;
+  color:var(--text-faint);
+  user-select:none;
+}
+
+html[data-theme="dark"] .gutter { background:var(--bg-panel); }
+
+.ln { min-width:26px; text-align:right; font-variant-numeric:tabular-nums; }
+
+.collapse-btn {
+  width:20px; height:20px;
+  border:1px solid var(--border);
+  background:var(--bg-panel);
+  font-size:13px;
+  cursor:pointer;
+  border-radius:var(--radius-xs);
+  line-height:18px;
+  padding:0;
+  color:var(--text-sec);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background var(--transition), color var(--transition), border-color var(--transition);
+}
+.collapse-btn:hover {
+  background:var(--accent);
+  color:#fff;
+  border-color:var(--accent);
+}
+
+.code-text {
+  flex:1;
+  padding:0 14px;
+  min-height:23px;
+  font-weight:400;
+}
+
+.corr-container {
+  margin-left:78px;
+  position:relative;
+  padding:0;
+}

@@ -1,0 +1,12 @@
+rules:
+  - id: check-clamp-usage
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /\bclamp\s*\(/
+    message: "Используйте функцию clamp() для адаптивных размеров шрифтов и отступов."
+    severity: INFO

@@ -1,0 +1,13 @@
+rules:
+  - id: css-font-family-must-have-fallback
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-regex: /font-family:\s*"[^"]*"/
+      - pattern-not-regex: /font-family:\s*"[^"]*"\s*,\s*sans-serif/
+    message: "В font-family обязательно должен быть указан резервный шрифт sans-serif."
+    severity: ERROR

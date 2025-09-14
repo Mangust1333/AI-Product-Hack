@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Отправка — ETS{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1 class="page-title">Отправка работы</h1>
+  <p class="muted">Вставьте код или текст. После создания ID откройте страницу ревью.</p>
+  <form method="post" class="form-grid">
+    <label>
+      <span class="lbl">Using LLM</span>
+      <input name="UsingLLM" value="gpt-4" required />
+    </label>
+    <label>
+      <span class="lbl">Course Description</span>
+      <textarea name="CourseDescriptoon" rows="3" required></textarea>
+    </label>
+    <label>
+      <span class="lbl">Teacher Task</span>
+      <textarea name="TeacherTask" rows="3"></textarea>
+    </label>
+    <label class="full">
+      <span class="lbl">Answer (код или текст)</span>
+      <textarea name="Answer" rows="16" class="mono" required placeholder="def add(a,b):&#10;    # TODO optimize&#10;    print('debug: adding', a, b)&#10;    return a + b"></textarea>
+    </label>
+    <div class="actions">
+      <button type="submit" class="btn primary">Отправить</button>
+    </div>
+  </form>
+  {% if submitted %}
+  <div class="notice success">
+    Создана отправка #{{ submission_id }}.
+    <a href="/ui/review/{{ submission_id }}">Перейти к ревью →</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

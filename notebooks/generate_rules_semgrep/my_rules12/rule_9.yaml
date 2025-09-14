@@ -1,0 +1,9 @@
+rules:
+  - id: check-aria-hidden-decorative-elements
+    languages:
+      - html
+    patterns:
+      - pattern: |
+          <div aria-hidden="true">...</div>
+    message: "Декоративные элементы должны иметь aria-hidden='true'."
+    severity: INFO

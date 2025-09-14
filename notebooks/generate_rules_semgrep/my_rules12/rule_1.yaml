@@ -1,0 +1,9 @@
+rules:
+  - id: check-color-scheme-meta-tag
+    languages:
+      - html
+    patterns:
+      - pattern: |
+          <meta name="color-scheme" content="dark light">
+    message: "Отсутствует метатег color-scheme. Добавьте его в head."
+    severity: ERROR

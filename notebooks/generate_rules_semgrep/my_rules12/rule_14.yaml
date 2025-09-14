@@ -1,0 +1,12 @@
+rules:
+  - id: check-modern-media-query-syntax
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /@media\s*\(min-width:\s*\d+\)/
+    message: "Используйте современный синтаксис медиазапросов."
+    severity: INFO

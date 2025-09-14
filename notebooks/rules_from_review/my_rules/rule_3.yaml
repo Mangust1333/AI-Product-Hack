@@ -1,0 +1,14 @@
+rules:
+  - id: css-background-attachment-fixed-on-page
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-inside: |
+          .page { ... }
+      - pattern-not-regex: /background-attachment:\s*fixed/
+    message: "Фон страницы должен быть фиксированным (background-attachment: fixed)."
+    severity: WARNING

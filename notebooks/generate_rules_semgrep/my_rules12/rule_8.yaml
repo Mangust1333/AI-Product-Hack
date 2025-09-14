@@ -1,0 +1,12 @@
+rules:
+  - id: check-gap-instead-of-margin
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /gap:\s*\d/
+    message: "Используйте gap вместо margin для отступов в Grid/Flex."
+    severity: INFO

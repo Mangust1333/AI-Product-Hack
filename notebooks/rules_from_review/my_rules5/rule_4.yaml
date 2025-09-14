@@ -1,0 +1,19 @@
+rules:
+  - id: css-no-fixed-height-in-page-and-footer
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-inside: |
+          .page,
+          footer
+      - pattern-regex: /height\s*:\s*\d+px/
+    message: "Фиксированная высота в px в .page или footer может нарушить центрирование при разных размерах экрана. Используйте min-height, max-height или auto для гибкости."
+    severity: WARNING
+    metadata:
+      source: "Expert review comment (line 60)"
+      rationale: "Высота блока должна быть адаптивной к контенту и размеру экрана, чтобы сохранить центрирование при изменении контента."
+      reference: "Responsive Design, Flexbox Principles"

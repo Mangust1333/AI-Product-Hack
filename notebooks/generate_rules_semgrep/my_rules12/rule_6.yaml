@@ -1,0 +1,12 @@
+rules:
+  - id: check-horizontal-scroll
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /overflow-x:\s*(scroll|auto)/
+    message: "Обнаружено использование overflow-x. Убедитесь, что горизонтальный скролл не появляется."
+    severity: WARNING

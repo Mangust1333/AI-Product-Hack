@@ -1,0 +1,29 @@
+<div class="corr-card" data-severity="{{ c.Suggestion.Severity }}">
+  <div class="corr-accent"></div>
+  <div class="corr-inner">
+    <div class="corr-header">
+      <span class="badge sev {{ c.Suggestion.Severity }}">
+        {% if c.Suggestion.Severity == 'error' %}НАДО ИСПРАВИТЬ
+        {% elif c.Suggestion.Severity == 'warning' %}ПРЕДУПРЕЖДЕНИЕ
+        {% else %}ИНФО{% endif %}
+      </span>
+      <span class="badge cat {{ c.Suggestion.Category }}">{{ c.Suggestion.Category|upper }}</span>
+      <span class="step">{{ c.Step }}</span>
+    </div>
+    <div class="corr-body">
+      <p class="corr-text">{{ c.Suggestion.Text }}</p>
+      {% if c.InputFragment.Content %}
+        <pre class="orig"><code>{{ c.InputFragment.Content }}</code></pre>
+      {% endif %}
+    </div>
+    <div class="corr-footer">
+      <div class="reviewer">
+        <div class="avatar">AI</div>
+        <div>
+          <div class="rev-name">ИИ-агент</div>
+          <div class="rev-role">код-ревьюер</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

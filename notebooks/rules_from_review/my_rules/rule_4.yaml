@@ -1,0 +1,12 @@
+rules:
+  - id: css-no-height-vh-for-centering
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-regex: /height\s*:\s*100vh/
+    message: "Использование height: 100vh не рекомендуется для центрирования. Используйте flexbox или grid."
+    severity: WARNING

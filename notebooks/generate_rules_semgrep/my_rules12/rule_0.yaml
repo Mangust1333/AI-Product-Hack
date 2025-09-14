@@ -1,0 +1,12 @@
+rules:
+  - id: check-prefers-color-scheme-usage
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /@media\s*\(prefers-color-scheme:\s*(dark|light)\)/
+    message: "Обнаружено использование prefers-color-scheme. Убедитесь, что темы реализованы корректно."
+    severity: INFO

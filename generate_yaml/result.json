@@ -1,0 +1,74 @@
+{
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/core/models.py": {
+        "line": 0,
+        "comment": "Добавьте комментарий к модулю."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/models/base_models.py": {
+        "line": 0,
+        "comment": "Добавьте комментарий к модулю."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/models/tag.py": {
+        "line": 21,
+        "comment": "Добавьте комментарий к классу."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/models/recipe.py": {
+        "line": 61,
+        "comment": "Добавьте комментарий к классу."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/models/ingredient.py": {
+        "line": 19,
+        "comment": "Рассмотрите возможность выделения единиц измерений в отдельную модель."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/models/shopping_cart.py": {
+        "line": 12,
+        "comment": "Добавьте комментарий к классу."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/models/recipe_favorite.py": {
+        "line": 12,
+        "comment": "Добавьте комментарий к классу."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/models/recipe_ingredients.py": {
+        "line": 34,
+        "comment": "Добавьте комментарии к функциям."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/serializers/tag.py": {
+        "line": 9,
+        "comment": "Добавьте комментарий к классу."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/serializers/recipe.py": {
+        "line": 40,
+        "comment": "Добавьте комментарии к классам и функциям."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/serializers.ingredient.py": {
+        "line": 9,
+        "comment": "Добавьте комментарий к классу."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/serializers/shopping_cart.py": {
+        "line": 11,
+        "comment": "Добавьте комментарии к классам и функциям."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/views/tag.py": {
+        "line": 8,
+        "comment": "Добавьте комментарий к модулю."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/views/recipe.py": {
+        "line": 33,
+        "comment": "Добавьте комментарии к функциям."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/views.ingredient.py": {
+        "line": 10,
+        "comment": "Добавьте комментарий к модулю."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/api/views/shopping_cart.py": {
+        "line": 21,
+        "comment": "Добавьте комментарии к функциям."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/users/models/user.py": {
+        "line": 27,
+        "comment": "Функция имеет слишком много аргументов. Рассмотрите возможность упрощения."
+    },
+    "/tmp/tmpyzh06br5/extracted/foodgram-main/backend/users/views/user.py": {
+        "line": 26,
+        "comment": "Добавьте комментарии к функциям."
+    }
+}

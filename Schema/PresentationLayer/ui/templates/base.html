@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <title>{% block title %}ETS Review{% endblock %}</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/layout.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/code.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/corrections.css') }}">
+    <script>
+      (function(){
+        const pref = localStorage.getItem('ets-theme');
+        if(pref){ document.documentElement.setAttribute('data-theme', pref); }
+      })();
+    </script>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="left">
+          <a href="/ui/submit" class="logo">ETS</a>
+          <nav class="main-nav">
+            <a href="/ui/submit">Отправить</a>
+          </nav>
+        </div>
+        <div class="right">
+          <button id="themeToggle" class="theme-btn" title="Темная / светлая">🌓</button>
+        </div>
+      </div>
+    </header>
+    <div class="page">
+      {% block content %}{% endblock %}
+    </div>
+    <script>
+      const btn = document.getElementById('themeToggle');
+      if(btn){
+        btn.addEventListener('click', ()=>{
+          const root = document.documentElement;
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('ets-theme', next);
+        });
+      }
+    </script>
+  </body>
+</html>

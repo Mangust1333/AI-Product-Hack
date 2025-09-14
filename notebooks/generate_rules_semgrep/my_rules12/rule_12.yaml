@@ -1,0 +1,12 @@
+rules:
+  - id: check-z-index-negative
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /z-index:\s*-1/
+    message: "Декоративные элементы отправлены назад через z-index: -1."
+    severity: INFO

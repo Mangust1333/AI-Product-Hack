@@ -1,0 +1,14 @@
+rules:
+  - id: css-no-fixed-height-in-blocks
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-inside: |
+          .header { ... }
+      - pattern-regex: /height\s*:\s*\d+px/
+    message: "В селекторе .header запрещена фиксированная высота в px. Используйте min-height или flexbox для адаптивности."
+    severity: WARNING

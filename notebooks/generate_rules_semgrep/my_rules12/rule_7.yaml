@@ -1,0 +1,12 @@
+rules:
+  - id: check-box-sizing-border-box
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /box-sizing:\s*border-box/
+    message: "Убедитесь, что box-sizing установлен как border-box для всех элементов."
+    severity: INFO

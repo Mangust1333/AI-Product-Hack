@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Ревью #{{ submission_id }} — ETS{% endblock %}
+{% block head %}
+<script src="{{ url_for('static', path='js/utils.js') }}" defer></script>
+<script src="{{ url_for('static', path='js/review_poll.js') }}" defer data-submission="{{ submission_id }}"
+  data-pending="{{ '1' if pending else '0' }}"></script>
+{% endblock %}
+{% block content %}
+<section class="review-layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <h2 class="sidebar-title">Submission #{{ submission_id }}</h2>
+      {% if pending %}
+      <div class="pending-box">Обработка... автообновление включено.</div>
+      {% endif %}
+    </div>
+    <div id="filters" class="sidebar-section" {% if pending %}hidden{% endif %}>
+      <h3 class="sidebar-subtitle">Severity</h3>
+      <div class="chip-group">
+        <button class="chip" data-flt="sev" data-value="error" data-active="1">error</button>
+        <button class="chip" data-flt="sev" data-value="warning" data-active="1">warning</button>
+        <button class="chip" data-flt="sev" data-value="info" data-active="1">info</button>
+      </div>
+      <h3 class="sidebar-subtitle">Category</h3>
+      <div class="chip-group">
+        {% for cat in ['style','logic','grammar','security','performance'] %}
+        <button class="chip" data-flt="cat" data-value="{{ cat }}" data-active="1">{{ cat }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% if not pending and project_structure %}
+    <div class="sidebar-section">
+      <h3 class="sidebar-subtitle">Файлы проекта</h3>
+      <div class="file-tree">
+        {% for item in project_structure %}
+        {% if "📁" in item %}
+        <div class="file-tree-item folder" data-file="">{{ item }}</div>
+        {% else %}
+        {% set file_path = item.split('📄 ')[-1] %}
+        <div class="file-tree-item file" data-file="{{ file_path }}">{{ item }}</div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+  <div class="main-column">
+    <h1 class="page-title">Результат проверки</h1>
+    <div class="code-wrapper" id="code-wrapper" style="overflow: visible !important;"
+      data-pending="{{ '1' if pending else '0' }}">
+      {% for filepath, lines in liens_vm.items() %}
+
+      {# Проверяем, есть ли в файле хоть одно исправление #}
+      {% set ns = namespace(has_corrections=false) %}
+      {% for line in lines %}
+      {% if line.corrections %}
+      {% set ns.has_corrections = true %}
+      {% endif %}
+      {% endfor %}
+      <div class="file-section" data-file="{{ filepath }}">
+        <h2>
+          {{ filepath }}
+          {% if not ns.has_corrections %}
+          <button class="toggle-file-btn" data-file="{{ filepath }}" aria-label="Показать/скрыть содержимое">
+            Показать содержимое
+          </button>
+          {% endif %}
+        </h2>
+        <div class="code-grid {{ 'file-content-hidden' if not ns.has_corrections else '' }}"
+          id="code-grid-{{ loop.index }}" style="overflow: visible !important;">
+          {% for line in lines %}
+          <div class="code-line {% if line.corrections %}has-corr{% endif %}" data-line="{{ line.line_no }}">
+            <div class="gutter">
+              <span class="ln">{{ line.line_no }}</span>
+              {% if line.corrections %}
+              <button class="collapse-btn" data-line="{{ line.line_no }}" data-file="{{ filepath }}">−</button>
+              {% endif %}
+            </div>
+            <div class="code-text">{{ line.text }}</div>
+          </div>
+          {% if line.corrections %}
+          {% for c in line.corrections %}
+          <!-- TODO: Кнопка имеет один и тот же идентификатор для каждого файла. Сделать более уникальным.  -->
+          <div class="corr-container" data-line="{{ line.line_no }}" data-file="{{ filepath }}"
+            data-corr="{{ c.CorrectionId }}" data-sev="{{ c.Suggestion.Severity }}"
+            data-cat="{{ c.Suggestion.Category }}">
+            {% include "_correction_card.html" with context %}
+          </div>
+          {% endfor %}
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
+{% endblock %}
+\ No newline at end of file
+\ No newline at end of file
+\ No newline at end of file
+\ No newline at end of file
+\ No newline at end of file

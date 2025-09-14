@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Отправка — ETS{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1 class="page-title">Отправка работы</h1>
+  <p class="muted">Выберите способ отправки кода. После создания ID откройте страницу ревью.</p>
+
+  <form method="post" class="form-grid" enctype="multipart/form-data">
+
+    <!-- LLM -->
+    <label>
+      <span class="lbl">Using LLM</span>
+      <input name="UsingLLM" value="qwen2.5:7b-instruct" required />
+    </label>
+
+    <!-- Toggle between Archive / GitHub -->
+    <div class="full">
+      <div class="toggle-group">
+        <button type="button" class="toggle-btn active" data-target="archive">📁 Архив</button>
+        <button type="button" class="toggle-btn" data-target="github">🔗 GitHub</button>
+      </div>
+    </div>
+
+    <!-- Archive Upload -->
+    <div id="archive-section" class="full upload-section active">
+      <label class="full">
+        <span class="lbl">Загрузите архив с кодом (.zip)</span>
+        <input type="file" name="code_archive" accept=".zip" required />
+      </label>
+    </div>
+
+    <!-- GitHub URL -->
+    <div id="github-section" class="full upload-section">
+      <label class="full">
+        <span class="lbl">Ссылка на GitHub-репозиторий</span>
+        <input type="url" name="github_url" placeholder="https://github.com/user/repo" required />
+      </label>
+    </div>
+
+    <!-- ВСЕГДА ВИДИМЫЕ ПОЛЯ: Решение и Чек-лист -->
+    <div class="full">
+      <label>
+        <span class="lbl">Решение (HTML, опционально)</span>
+        <input type="file" name="solution_html" accept=".html,.htm" />
+      </label>
+    </div>
+
+    <div class="full">
+      <label>
+        <span class="lbl">Чек-лист (HTML, опционально)</span>
+        <input type="file" name="checklist_html" accept=".html,.htm" />
+      </label>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn primary">Отправить</button>
+    </div>
+  </form>
+
+  {% if submitted %}
+  <div class="notice success">
+    Создана отправка #{{ submission_id }}.
+    <a href="/ui/review/{{ submission_id }}">Перейти к ревью →</a>
+  </div>
+  {% endif %}
+</section>
+
+<style>
+.toggle-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.toggle-btn {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  cursor: pointer;
+  border-radius: var(--radius-s);
+  transition: all 0.2s;
+}
+.toggle-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+.upload-section {
+  display: none;
+}
+.upload-section.active {
+  display: block;
+}
+</style>
+
+<script>
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      // Убираем active у всех кнопок
+      document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      // Добавляем active текущей
+      this.classList.add('active');
+  
+      // Скрываем все секции
+      document.querySelectorAll('.upload-section').forEach(sec => sec.classList.remove('active'));
+  
+      // Показываем нужную секцию
+      const target = this.getAttribute('data-target');
+      const targetSection = document.getElementById(target + '-section');
+      targetSection.classList.add('active');
+  
+      // Убираем required у всех полей ввода в upload-section
+      document.querySelectorAll('.upload-section input').forEach(input => {
+        input.removeAttribute('required');
+      });
+  
+      // Добавляем required только активному полю
+      const activeInput = targetSection.querySelector('input');
+      if (activeInput) {
+        activeInput.setAttribute('required', 'required');
+      }
+    });
+  });
+  
+  // При загрузке страницы — убедимся, что required стоит только у активной секции
+  document.addEventListener('DOMContentLoaded', function() {
+    const activeSection = document.querySelector('.upload-section.active');
+    if (activeSection) {
+      document.querySelectorAll('.upload-section input').forEach(input => {
+        input.removeAttribute('required');
+      });
+      const activeInput = activeSection.querySelector('input');
+      if (activeInput) {
+        activeInput.setAttribute('required', 'required');
+      }
+    }
+  });
+
+// Перед отправкой формы можно добавить проверку (если нужно кастомное поведение)
+document.querySelector('form').addEventListener('submit', function(e) {
+  const activeInput = document.querySelector('.upload-section.active input');
+  if (!activeInput.value.trim()) {
+    e.preventDefault();
+    alert('Пожалуйста, заполните активное поле (архив или ссылка на GitHub)');
+  }
+});
+</script>
+{% endblock %}

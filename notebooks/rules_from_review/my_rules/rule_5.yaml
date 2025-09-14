@@ -1,0 +1,14 @@
+rules:
+  - id: css-variables-must-be-in-variables-css
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-not-inside: |
+          @import "variables.css";
+      - pattern-regex: /--[^:]+:\s*[^;]+;/
+    message: "Переменные должны быть вынесены в файл variables.css."
+    severity: INFO

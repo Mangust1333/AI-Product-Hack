@@ -1,0 +1,66 @@
+rules:
+  - id: css-font-family-must-have-sans-serif-fallback
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-inside: |
+          .header__theme-menu-button,
+          .header__theme-menu-button:hover,
+          .header__theme-menu-button:focus,
+          .header__theme-menu-button:active,
+          .heading,
+          .text_right_parent,
+          .information_text,
+          .information_text_right_one,
+          .card__title-name,
+          .card__text,
+          .content_paragraph,
+          .content_title,
+          .lots__heading,
+          .heading_focus,
+          .focus,
+          .heading_list_right_parent,
+          .heading_list_right_sky_parent,
+          .heading_list_right_music_parent,
+          .heading_list_right_walk_parent,
+          .heading_list_right_good_parent,
+          .heading_list_right_read_parent,
+          .heading_pictures,
+          .text_right_sky_parent,
+          .text_right_music_parent,
+          .text_right_walk_parent,
+          .text_right_good_parent,
+          .text_right_read_parent,
+          .parent_header_text,
+          .parent_focus,
+          .parent_rec,
+          .rec,
+          .decorate_sign,
+          .decorate_sign_right,
+          .decorate_sign_footer,
+          .decorate_sign_footer_up,
+          .focus_footer_parent,
+          .focus_footer,
+          .information_lots,
+          .information_text_parent,
+          .information_list_text_parent,
+          .information_list_text,
+          .information_text_right_parent_three,
+          .information_text_right,
+          .text_right_parent,
+          .text_right_sky_parent,
+          .text_right_music_parent,
+          .text_right_walk_parent,
+          .text_right_good_parent,
+          .text_right_read_parent
+      - pattern-regex: /font-family\s*:\s*["']IBM\s+Plex\s+Mono["'][^;]*;/
+    message: "В `font-family` необходимо добавить системный шрифт в конце (например, sans-serif), чтобы обеспечить совместимость при отсутствии загрузки шрифта. Пример: \"IBM Plex Mono\", sans-serif."
+    severity: WARNING
+    metadata:
+      source: "Expert review comment (line 7, 99)"
+      rationale: "Без системного шрифта браузер может применить стандартный шрифт, что нарушает визуальную согласованность и доступность."
+      reference: "W3C CSS Guidelines, Accessibility Best Practices"

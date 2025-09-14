@@ -1,0 +1,12 @@
+rules:
+  - id: check-outline-instead-of-border
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /outline:\s*(none|0)/
+    message: "Используйте outline вместо border для стилизации фокуса."
+    severity: INFO

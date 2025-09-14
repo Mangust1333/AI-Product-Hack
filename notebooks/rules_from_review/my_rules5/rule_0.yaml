@@ -1,0 +1,52 @@
+rules:
+  - id: css-no-fixed-height-in-content-blocks
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "**/*.scss"
+    patterns:
+      - pattern-inside: |
+          main,
+          information,
+          information_text_parent,
+          information_list_text_parent,
+          information_text_right_parent_three,
+          information_text_right_parent,
+          .card_one,
+          .card_two,
+          .card_three,
+          .lots_card_right_task,
+          .information_lots,
+          .heading_list_right_parent,
+          .heading_list_right_sky_parent,
+          .heading_list_right_music_parent,
+          .heading_list_right_walk_parent,
+          .heading_list_right_good_parent,
+          .heading_list_right_read_parent,
+          .text_right_parent,
+          .text_right_sky_parent,
+          .text_right_music_parent,
+          .text_right_walk_parent,
+          .text_right_good_parent,
+          .text_right_read_parent,
+          .pictures,
+          .gallery,
+          .focus,
+          .parent_focus,
+          .parent_rec,
+          .rec,
+          .decorate_sign,
+          .decorate_sign_right,
+          .decorate_sign_footer,
+          .decorate_sign_footer_up,
+          .focus_footer_parent,
+          .focus_footer
+      - pattern-regex: /height\s*:\s*\d+px/
+    message: "Фиксированная высота в px запрещена в блоках с динамическим содержимым. Используйте min-height, max-height, auto или clamp для обеспечения адаптивности при изменении контента."
+    severity: WARNING
+    metadata:
+      source: "Expert review comment (line 16, 60)"
+      rationale: "Фиксированная высота в px может привести к переполнению или пустым пространствам при изменении количества контента."
+      reference: "WCAG 2.1, Responsive Design Principles"

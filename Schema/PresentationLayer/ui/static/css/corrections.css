@@ -1,0 +1,111 @@
+.corr-card {
+  position:relative;
+  margin:6px 0 12px;
+  border:1px solid var(--border);
+  background:var(--bg-panel);
+  border-radius:var(--radius-m);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  display:flex;
+}
+
+.corr-accent {
+  width:6px;
+  background:var(--accent);
+}
+.corr-card[data-severity="error"] .corr-accent { background:var(--sev-error); }
+.corr-card[data-severity="warning"] .corr-accent { background:var(--sev-warning); }
+.corr-card[data-severity="info"] .corr-accent { background:var(--sev-info); }
+
+.corr-inner {
+  padding:16px 18px 14px;
+  flex:1;
+}
+
+.corr-header {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-bottom:10px;
+}
+
+.badge {
+  display:inline-flex;
+  padding:4px 8px;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.6px;
+  border-radius:14px;
+  text-transform:uppercase;
+  color:#fff;
+  line-height:1;
+}
+
+.badge.sev.error { background:var(--sev-error); }
+.badge.sev.warning { background:var(--sev-warning); }
+.badge.sev.info { background:var(--sev-info); }
+
+.badge.cat.style { background:var(--cat-style); }
+.badge.cat.logic { background:var(--cat-logic); }
+.badge.cat.grammar { background:var(--cat-grammar); }
+.badge.cat.security { background:var(--cat-security); }
+.badge.cat.performance { background:var(--cat-performance); }
+
+.step {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  color:var(--text-sec);
+  font-weight:600;
+}
+
+.corr-body { margin-bottom:8px; }
+.corr-text {
+  margin:0 0 10px;
+  white-space:pre-wrap;
+  line-height:1.5;
+  font-size:14px;
+}
+
+.orig {
+  background:var(--bg-panel-alt);
+  border:1px solid var(--border);
+  border-radius:var(--radius-s);
+  padding:8px 10px;
+  margin:0;
+  font-size:12px;
+  overflow:auto;
+  max-height:160px;
+}
+
+.corr-footer {
+  border-top:1px solid var(--border);
+  padding-top:8px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.reviewer { display:flex; align-items:center; gap:10px; }
+.avatar {
+  width:38px; height:38px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#222,#444);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:600;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.07);
+}
+
+.rev-name { font-size:13px; font-weight:600; line-height:1.2; }
+.rev-role { font-size:11px; color:var(--text-sec); }
+
+.hidden { display:none !important; }
+
+html[data-theme="dark"] .corr-card {
+  background:var(--bg-panel);
+}

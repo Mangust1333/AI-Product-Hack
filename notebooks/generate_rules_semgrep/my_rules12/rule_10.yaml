@@ -1,0 +1,12 @@
+rules:
+  - id: check-focus-visible
+    languages:
+      - regex
+    paths:
+      include:
+        - "*.css"
+        - "*.scss"
+        - "*.sass"
+    pattern-regex: /:focus-visible/
+    message: "Используйте :focus-visible для стилизации фокуса."
+    severity: INFO

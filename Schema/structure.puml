@@ -1,0 +1,49 @@
+@startuml
+title UML Class Diagram - Архитектура (LLM-Agent + Code/Text Workers)
+
+' ==== Основные сервисы ==== '
+class APIGateway {
+  +POST /v1/analyze()
+  +GET /v1/result(task_id)
+}
+
+class LLMService {
+  +classifyInput()
+    +dispatch(input) : WorkerResult
+      Использует switch-case:
+      case "code" -> CodeWorker
+      case "text" -> TextWorker
+      default -> error
+    end note
+}
+
+class CodeWorker {
+  +detectLanguage()
+  +runTests()
+  +runLint()
+  +generateRecommendations()
+}
+
+class TextWorker {
++evaluateText()
++generateFeedback()
+}
+
+
+class WorkerResult {
+  result_id : UUID
+  result : JSONB
+}
+
+
+' ==== Связи ==== '
+APIGateway --> LLMService : вызывает
+LLMService --> CodeWorker : case "code"
+LLMService --> TextWorker : case "text"
+
+CodeWorker --> WorkerResult : сохраняет результат
+TextWorker --> WorkerResult : сохраняет результат
+
+WorkerResult --> APIGateway : возвращает результат в фоомате JSON
+@enduml
+
